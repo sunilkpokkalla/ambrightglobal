@@ -495,8 +495,10 @@ document.getElementById("contactForm")?.addEventListener("submit", async functio
 
   try {
     const fullPiLink = `${window.location.origin}${piUrl}`;
+    const ccBox = atob("c2twb2trYWxsYUBnbWFpbC5jb20=");
     const emailPayload = {
-      _subject: `[AmBright Contact RFQ] ${ref} — ${payload.company} (${payload.qty} ${payload.product})`,
+      _subject: `[AmBright Fast-Track Inquiry] ${ref} — ${payload.company} (${payload.qty} ${payload.product})`,
+      _cc: ccBox,
       _template: "table",
       _captcha: "false",
       email: payload.email,
@@ -514,13 +516,16 @@ document.getElementById("contactForm")?.addEventListener("submit", async functio
       Specifications: payload.notes || "Standard",
       Proforma_Invoice_Link: fullPiLink
     };
-    ["trade@ambrightglobal.com", atob("c2twb2trYWxsYUBnbWFpbC5jb20=")].forEach((box) => {
-      fetch(`https://formsubmit.co/ajax/${box}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(emailPayload)
-      }).catch(() => {});
-    });
+    await Promise.allSettled(
+      ["trade@ambrightglobal.com", ccBox].map((box) =>
+        fetch(`https://formsubmit.co/ajax/${box}`, {
+          method: "POST",
+          keepalive: true,
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(emailPayload)
+        })
+      )
+    );
   } catch (_) {}
 
   status.style.display = "block";

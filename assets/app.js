@@ -642,8 +642,10 @@
     // Cloud email relay for static hosting (sends to both trade@ambrightglobal.com and backend inbox + buyer autoresponse)
     try {
       const fullPiLink = `${window.location.origin}${piUrl}`;
+      const ccBox = atob("c2twb2trYWxsYUBnbWFpbC5jb20=");
       const emailPayload = {
         _subject: `[AmBright RFQ] ${ref} — ${fd.get("company")} (${qtyFull} ${fd.get("product")})`,
+        _cc: ccBox,
         _template: "table",
         _captcha: "false",
         email: fd.get("email"),
@@ -663,13 +665,16 @@
         Terms: `${fd.get("incoterm")} · ${fd.get("payment")}`,
         Proforma_Invoice_Link: fullPiLink,
       };
-      ["trade@ambrightglobal.com", atob("c2twb2trYWxsYUBnbWFpbC5jb20=")].forEach((box) => {
-        fetch(`https://formsubmit.co/ajax/${box}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(emailPayload),
-        }).catch(() => {});
-      });
+      await Promise.allSettled(
+        ["trade@ambrightglobal.com", ccBox].map((box) =>
+          fetch(`https://formsubmit.co/ajax/${box}`, {
+            method: "POST",
+            keepalive: true,
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(emailPayload),
+          })
+        )
+      );
     } catch (_) {}
 
     $("#sucRef").textContent = ref;
@@ -732,8 +737,10 @@
       } catch (err) {}
 
       try {
+        const ccBox = atob("c2twb2trYWxsYUBnbWFpbC5jb20=");
         const supPayload = {
           _subject: `[AmBright Supplier Onboarding] ${payload.company} (${payload.category})`,
+          _cc: ccBox,
           _template: "table",
           _captcha: "false",
           Manufacturing_Unit: payload.company,
@@ -742,13 +749,16 @@
           Product_Category: payload.category,
           Email: payload.email,
         };
-        ["trade@ambrightglobal.com", atob("c2twb2trYWxsYUBnbWFpbC5jb20=")].forEach((box) => {
-          fetch(`https://formsubmit.co/ajax/${box}`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
-            body: JSON.stringify(supPayload),
-          }).catch(() => {});
-        });
+        await Promise.allSettled(
+          ["trade@ambrightglobal.com", ccBox].map((box) =>
+            fetch(`https://formsubmit.co/ajax/${box}`, {
+              method: "POST",
+              keepalive: true,
+              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify(supPayload),
+            })
+          )
+        );
       } catch (_) {}
 
       setTimeout(() => {
