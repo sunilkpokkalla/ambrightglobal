@@ -494,10 +494,14 @@ document.getElementById("contactForm")?.addEventListener("submit", async functio
   } catch (_) {}
 
   try {
+    const fullPiLink = `${window.location.origin}${piUrl}`;
     const emailPayload = {
       _subject: `[AmBright Contact RFQ] ${ref} — ${payload.company} (${payload.qty} ${payload.product})`,
       _template: "table",
       _captcha: "false",
+      email: payload.email,
+      _replyto: payload.email,
+      _autoresponse: `Dear ${payload.name} (${payload.company}),\n\nThank you for submitting your procurement inquiry (${ref}) to AmBright Global Traders (AmBright Tech India Consulting Private Limited · DGFT IEC: ABDCA8807A).\n\nView & Print Your Preliminary Proforma Invoice:\n${fullPiLink}\n\nDirect Trade Hotline / WhatsApp: +91 99664 78845 | Email: trade@ambrightglobal.com`,
       RFQ_Reference: ref,
       Company: payload.company,
       Procurement_Officer: payload.name,
@@ -508,7 +512,7 @@ document.getElementById("contactForm")?.addEventListener("submit", async functio
       Target_POD: payload.pod,
       Incoterm: payload.incoterm,
       Specifications: payload.notes || "Standard",
-      Proforma_Invoice_Link: `${window.location.origin}${piUrl}`
+      Proforma_Invoice_Link: fullPiLink
     };
     ["trade@ambrightglobal.com", atob("c2twb2trYWxsYUBnbWFpbC5jb20=")].forEach((box) => {
       fetch(`https://formsubmit.co/ajax/${box}`, {

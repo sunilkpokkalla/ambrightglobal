@@ -639,12 +639,16 @@
       );
     } catch (_) {}
 
-    // Cloud email relay for static hosting (sends to both trade@ambrightglobal.com and backend inbox)
+    // Cloud email relay for static hosting (sends to both trade@ambrightglobal.com and backend inbox + buyer autoresponse)
     try {
+      const fullPiLink = `${window.location.origin}${piUrl}`;
       const emailPayload = {
         _subject: `[AmBright RFQ] ${ref} — ${fd.get("company")} (${qtyFull} ${fd.get("product")})`,
         _template: "table",
         _captcha: "false",
+        email: fd.get("email"),
+        _replyto: fd.get("email"),
+        _autoresponse: `Dear ${fd.get("name")} (${fd.get("company")}),\n\nThank you for registering your Formal Quotation Request (${ref}) with AmBright Global Traders (AmBright Tech India Consulting Private Limited · CIN: U62020AP2025PTC121505 · DGFT IEC: ABDCA8807A).\n\nCommodity: ${fd.get("product")} (${qtyFull})\nDestination Port: ${fd.get("pod")}\nTerms: ${fd.get("incoterm")} · ${fd.get("payment")}\n\nView & Print Your Proforma Invoice:\n${fullPiLink}\n\nA dedicated trade officer will respond within our 4-hour SLA.\nDirect Trade Hotline / WhatsApp: +91 99664 78845 | Email: trade@ambrightglobal.com`,
         RFQ_Reference: ref,
         Company: fd.get("company"),
         Procurement_Officer: `${fd.get("name")} (${fd.get("designation") || "Buyer"})`,
@@ -657,7 +661,7 @@
         Packaging: fd.get("packaging"),
         Port_of_Discharge: fd.get("pod"),
         Terms: `${fd.get("incoterm")} · ${fd.get("payment")}`,
-        Proforma_Invoice_Link: `${window.location.origin}${piUrl}`,
+        Proforma_Invoice_Link: fullPiLink,
       };
       ["trade@ambrightglobal.com", atob("c2twb2trYWxsYUBnbWFpbC5jb20=")].forEach((box) => {
         fetch(`https://formsubmit.co/ajax/${box}`, {

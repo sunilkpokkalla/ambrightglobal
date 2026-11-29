@@ -70,6 +70,33 @@
 </header>
 
 <div class="container">
+  <!-- 1-Click Live Cloud Email Activation Panel -->
+  <div class="panel" style="padding:18px 22px;margin-bottom:22px;background:#FFFBEB;border-color:#FDE68A;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+    <div>
+      <div style="font-weight:800;font-size:14.5px;color:#92400E;display:flex;align-items:center;gap:8px">
+        <span class="material-symbols-outlined" style="font-size:20px;color:#D97706">forward_to_inbox</span>
+        One-Time Live Email Relay Activation (FormSubmit Cloud — Free &amp; Unlimited)
+      </div>
+      <div style="font-size:12.5px;color:#78350F;margin-top:4px">
+        Click each button once from your browser on <strong>ambrightglobal.com/admin</strong>, complete the human check if prompted, and click <strong>"Activate Form"</strong> in the email you receive. After one-time activation, all RFQ &amp; Buyer auto-confirmation emails work automatically forever.
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <form action="https://formsubmit.co/trade@ambrightglobal.com" method="POST" target="_blank" style="margin:0">
+        <input type="hidden" name="_subject" value="Activate AmBright Global Trade Desk Email Relay">
+        <input type="hidden" name="Portal" value="https://ambrightglobal.com">
+        <input type="hidden" name="Action" value="One-time inbox activation for trade@ambrightglobal.com">
+        <button type="submit" class="btn btn-gold"><span class="material-symbols-outlined" style="font-size:16px">mark_email_unread</span>1. Activate trade@ambrightglobal.com</button>
+      </form>
+      <form id="actSecondaryForm" method="POST" target="_blank" style="margin:0" onsubmit="this.action='https://formsubmit.co/'+atob('c2twb2trYWxsYUBnbWFpbC5jb20=')">
+        <input type="hidden" name="_subject" value="Activate AmBright Global Executive Backup Inbox">
+        <input type="hidden" name="Portal" value="https://ambrightglobal.com">
+        <input type="hidden" name="Action" value="One-time backup inbox activation">
+        <button type="submit" class="btn"><span class="material-symbols-outlined" style="font-size:16px">mail</span>2. Activate Personal Backup Gmail</button>
+      </form>
+    </div>
+  </div>
+
   <div class="stats-grid">
     <div class="stat-card">
       <div class="lbl">Pending RFQ Inquiries</div>
