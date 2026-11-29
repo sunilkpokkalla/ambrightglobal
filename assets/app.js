@@ -12,8 +12,11 @@
   const toastEl = $("#toast");
   let toastTimer;
   function toast(msg, icon = "info") {
-    $("#toastMsg").textContent = msg;
-    toastEl.querySelector(".material-symbols-outlined").textContent = icon;
+    if (!toastEl) return;
+    const tm = $("#toastMsg");
+    if (tm) tm.textContent = msg;
+    const ic = toastEl.querySelector(".material-symbols-outlined");
+    if (ic) ic.textContent = icon;
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3800);
@@ -45,7 +48,7 @@
 
   /* ------------------------------------------------------ Header & nav */
   const header = $(".site-header");
-  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+  const onScroll = () => { if (header) header.classList.toggle("scrolled", window.scrollY > 8); };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
@@ -979,32 +982,41 @@
       </div>`;
     requestAnimationFrame(() => requestAnimationFrame(() => { out.querySelector(".bar i").style.width = rec.prog + "%"; }));
   }
-  $("#trackForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const id = $("#trackInput").value.replace(/\s+/g, "").toUpperCase();
-    if (id) renderTrack(id);
-  });
-  $$("[data-track]").forEach((b) => b.addEventListener("click", () => { $("#trackInput").value = b.dataset.track; renderTrack(b.dataset.track); }));
-  renderTrack("AMBG2611NSRT04");
-  $("#trackInput").value = "AMBG2611NSRT04";
+  const trackFormEl = $("#trackForm");
+  if (trackFormEl) {
+    trackFormEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = $("#trackInput").value.replace(/\s+/g, "").toUpperCase();
+      if (id) renderTrack(id);
+    });
+    $$("[data-track]").forEach((b) => b.addEventListener("click", () => { $("#trackInput").value = b.dataset.track; renderTrack(b.dataset.track); }));
+    renderTrack("AMBG2611NSRT04");
+    $("#trackInput").value = "AMBG2611NSRT04";
+  }
 
   /* ------------------------------------------------ IST clock & desk */
   function tickClock() {
+    const clockEl = $("#istClock");
+    const deskEl = $("#deskStatus");
+    if (!clockEl && !deskEl) return;
     const now = new Date();
     const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", weekday: "short", hour12: false }).formatToParts(now);
     const get = (t) => parts.find((p) => p.type === t)?.value;
     const hour = parseInt(get("hour"), 10);
     const open = get("weekday") !== "Sun" && hour >= 8 && hour < 22;
-    $("#istClock").textContent = `${get("weekday")} ${get("hour")}:${get("minute")} IST`;
-    $("#deskStatus").textContent = open ? "Open" : "After-hours (SLA clock starts 08:00 IST)";
-    $("#deskStatus").style.color = open ? "#34D399" : "#FCD34D";
+    if (clockEl) clockEl.textContent = `${get("weekday")} ${get("hour")}:${get("minute")} IST`;
+    if (deskEl) {
+      deskEl.textContent = open ? "Open" : "After-hours (SLA clock starts 08:00 IST)";
+      deskEl.style.color = open ? "#34D399" : "#FCD34D";
+    }
   }
   tickClock();
   setInterval(tickClock, 30000);
 
   const invTime = $("#invTime");
   if (invTime) invTime.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + " IST";
-  $("#year").textContent = new Date().getFullYear();
+  const yearEl = $("#year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   /* ------------------------------------------------------- Reveal */
   const revealObs = new IntersectionObserver((entries) => {
