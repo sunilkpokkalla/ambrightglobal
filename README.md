@@ -92,4 +92,4 @@ AmBrightGlobal/
 - **Quality Standard**: ISO 9001:2015 QMS
 - **Registered Office**: Tirupati, Andhra Pradesh 517501, India
 - **Direct Phone / WhatsApp Hotline**: `+91-9966478845`
-- **Email**: `trade@ambrightglobal.com` | `escrow@ambrightglobal.com`
+- **Email**: `trade@ambrightglobal.com`

@@ -379,7 +379,7 @@ function generateBuyerEmailHtml(rfq) {
 
       <div style="border-top:1px solid #e2e8f0;padding-top:18px;font-size:12px;color:#64748b;line-height:1.5">
         <strong>Direct Trade Desk Hotline:</strong> +91 99664 78845 &nbsp;|&nbsp; <strong>WhatsApp:</strong> +91 99664 78845<br>
-        <strong>Email:</strong> trade@ambrightglobal.com &nbsp;|&nbsp; <strong>Regd. Office:</strong> Sector 11, CBD Belapur, Tirupati, India
+        <strong>Email:</strong> trade@ambrightglobal.com &nbsp;|&nbsp; <strong>Regd. Office:</strong> Tirupati, Andhra Pradesh 517501, India
       </div>
     </div>
   </div>
@@ -421,7 +421,7 @@ function generateSupplierEmailHtml(sup) {
     <b>GSTIN:</b> ${sup.gstin}<br>
     <b>Category:</b> ${sup.category}</p>
     <p>Our technical audit and pre-shipment inspection team will review your credentials within 2 working days.</p>
-    <p>AmBright Global Traders Compliance Desk · compliance@ambrightglobal.com</p>
+    <p>AmBright Global Traders Trade &amp; Compliance Desk · trade@ambrightglobal.com</p>
   </div>
 </body>
 </html>`;

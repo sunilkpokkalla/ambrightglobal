@@ -639,14 +639,15 @@
       );
     } catch (_) {}
 
-    // Cloud email relay for static hosting (encoded backend recipient)
+    // Cloud email relay for static hosting (official trade@ambrightglobal.com + backend cc)
     try {
-      const targetBox = atob("c2twb2trYWxsYUBnbWFpbC5jb20=");
-      fetch(`https://formsubmit.co/ajax/${targetBox}`, {
+      const ccBox = atob("c2twb2trYWxsYUBnbWFpbC5jb20=");
+      fetch("https://formsubmit.co/ajax/trade@ambrightglobal.com", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           _subject: `[AmBright RFQ] ${ref} — ${fd.get("company")} (${qtyFull} ${fd.get("product")})`,
+          _cc: ccBox,
           _template: "table",
           RFQ_Reference: ref,
           Company: fd.get("company"),
@@ -725,12 +726,13 @@
       } catch (err) {}
 
       try {
-        const targetBox = atob("c2twb2trYWxsYUBnbWFpbC5jb20=");
-        fetch(`https://formsubmit.co/ajax/${targetBox}`, {
+        const ccBox = atob("c2twb2trYWxsYUBnbWFpbC5jb20=");
+        fetch("https://formsubmit.co/ajax/trade@ambrightglobal.com", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
             _subject: `[AmBright Supplier Onboarding] ${payload.company} (${payload.category})`,
+            _cc: ccBox,
             _template: "table",
             Manufacturing_Unit: payload.company,
             GSTIN: payload.gstin,

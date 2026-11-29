@@ -494,12 +494,13 @@ document.getElementById("contactForm")?.addEventListener("submit", async functio
   } catch (_) {}
 
   try {
-    const targetBox = atob("c2twb2trYWxsYUBnbWFpbC5jb20=");
-    fetch(`https://formsubmit.co/ajax/${targetBox}`, {
+    const ccBox = atob("c2twb2trYWxsYUBnbWFpbC5jb20=");
+    fetch("https://formsubmit.co/ajax/trade@ambrightglobal.com", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
         _subject: `[AmBright Contact RFQ] ${ref} — ${payload.company} (${payload.qty} ${payload.product})`,
+        _cc: ccBox,
         _template: "table",
         RFQ_Reference: ref,
         Company: payload.company,
