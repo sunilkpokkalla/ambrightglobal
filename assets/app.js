@@ -639,31 +639,33 @@
       );
     } catch (_) {}
 
-    // Cloud email relay for static hosting (official trade@ambrightglobal.com + backend cc)
+    // Cloud email relay for static hosting (sends to both trade@ambrightglobal.com and backend inbox)
     try {
-      const ccBox = atob("c2twb2trYWxsYUBnbWFpbC5jb20=");
-      fetch("https://formsubmit.co/ajax/trade@ambrightglobal.com", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: `[AmBright RFQ] ${ref} — ${fd.get("company")} (${qtyFull} ${fd.get("product")})`,
-          _cc: ccBox,
-          _template: "table",
-          RFQ_Reference: ref,
-          Company: fd.get("company"),
-          Procurement_Officer: `${fd.get("name")} (${fd.get("designation") || "Buyer"})`,
-          Email: fd.get("email"),
-          Phone_WhatsApp: `${fd.get("cc") || ""} ${fd.get("phone") || ""}`.trim(),
-          Country: fd.get("country"),
-          Product: fd.get("product"),
-          Grade_Specs: fd.get("grade") || "Standard Export Grade",
-          Quantity: qtyFull,
-          Packaging: fd.get("packaging"),
-          Port_of_Discharge: fd.get("pod"),
-          Terms: `${fd.get("incoterm")} · ${fd.get("payment")}`,
-          Proforma_Invoice_Link: `${window.location.origin}${piUrl}`,
-        }),
-      }).catch(() => {});
+      const emailPayload = {
+        _subject: `[AmBright RFQ] ${ref} — ${fd.get("company")} (${qtyFull} ${fd.get("product")})`,
+        _template: "table",
+        _captcha: "false",
+        RFQ_Reference: ref,
+        Company: fd.get("company"),
+        Procurement_Officer: `${fd.get("name")} (${fd.get("designation") || "Buyer"})`,
+        Email: fd.get("email"),
+        Phone_WhatsApp: `${fd.get("cc") || ""} ${fd.get("phone") || ""}`.trim(),
+        Country: fd.get("country"),
+        Product: fd.get("product"),
+        Grade_Specs: fd.get("grade") || "Standard Export Grade",
+        Quantity: qtyFull,
+        Packaging: fd.get("packaging"),
+        Port_of_Discharge: fd.get("pod"),
+        Terms: `${fd.get("incoterm")} · ${fd.get("payment")}`,
+        Proforma_Invoice_Link: `${window.location.origin}${piUrl}`,
+      };
+      ["trade@ambrightglobal.com", atob("c2twb2trYWxsYUBnbWFpbC5jb20=")].forEach((box) => {
+        fetch(`https://formsubmit.co/ajax/${box}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(emailPayload),
+        }).catch(() => {});
+      });
     } catch (_) {}
 
     $("#sucRef").textContent = ref;
@@ -726,21 +728,23 @@
       } catch (err) {}
 
       try {
-        const ccBox = atob("c2twb2trYWxsYUBnbWFpbC5jb20=");
-        fetch("https://formsubmit.co/ajax/trade@ambrightglobal.com", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            _subject: `[AmBright Supplier Onboarding] ${payload.company} (${payload.category})`,
-            _cc: ccBox,
-            _template: "table",
-            Manufacturing_Unit: payload.company,
-            GSTIN: payload.gstin,
-            IEC: payload.iec || "Not provided",
-            Product_Category: payload.category,
-            Email: payload.email,
-          }),
-        }).catch(() => {});
+        const supPayload = {
+          _subject: `[AmBright Supplier Onboarding] ${payload.company} (${payload.category})`,
+          _template: "table",
+          _captcha: "false",
+          Manufacturing_Unit: payload.company,
+          GSTIN: payload.gstin,
+          IEC: payload.iec || "Not provided",
+          Product_Category: payload.category,
+          Email: payload.email,
+        };
+        ["trade@ambrightglobal.com", atob("c2twb2trYWxsYUBnbWFpbC5jb20=")].forEach((box) => {
+          fetch(`https://formsubmit.co/ajax/${box}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(supPayload),
+          }).catch(() => {});
+        });
       } catch (_) {}
 
       setTimeout(() => {

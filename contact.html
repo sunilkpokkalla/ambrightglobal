@@ -494,27 +494,29 @@ document.getElementById("contactForm")?.addEventListener("submit", async functio
   } catch (_) {}
 
   try {
-    const ccBox = atob("c2twb2trYWxsYUBnbWFpbC5jb20=");
-    fetch("https://formsubmit.co/ajax/trade@ambrightglobal.com", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        _subject: `[AmBright Contact RFQ] ${ref} — ${payload.company} (${payload.qty} ${payload.product})`,
-        _cc: ccBox,
-        _template: "table",
-        RFQ_Reference: ref,
-        Company: payload.company,
-        Procurement_Officer: payload.name,
-        Email: payload.email,
-        Phone_WhatsApp: payload.phone,
-        Commodity: payload.product,
-        Quantity: payload.qty,
-        Target_POD: payload.pod,
-        Incoterm: payload.incoterm,
-        Specifications: payload.notes || "Standard",
-        Proforma_Invoice_Link: `${window.location.origin}${piUrl}`
-      })
-    }).catch(() => {});
+    const emailPayload = {
+      _subject: `[AmBright Contact RFQ] ${ref} — ${payload.company} (${payload.qty} ${payload.product})`,
+      _template: "table",
+      _captcha: "false",
+      RFQ_Reference: ref,
+      Company: payload.company,
+      Procurement_Officer: payload.name,
+      Email: payload.email,
+      Phone_WhatsApp: payload.phone,
+      Commodity: payload.product,
+      Quantity: payload.qty,
+      Target_POD: payload.pod,
+      Incoterm: payload.incoterm,
+      Specifications: payload.notes || "Standard",
+      Proforma_Invoice_Link: `${window.location.origin}${piUrl}`
+    };
+    ["trade@ambrightglobal.com", atob("c2twb2trYWxsYUBnbWFpbC5jb20=")].forEach((box) => {
+      fetch(`https://formsubmit.co/ajax/${box}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(emailPayload)
+      }).catch(() => {});
+    });
   } catch (_) {}
 
   status.style.display = "block";
