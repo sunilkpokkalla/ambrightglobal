@@ -411,7 +411,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .metric-card .mc-label { font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--slate-400); }
 .metric-card .mc-icon { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: rgba(245,158,11,.14); color: var(--gold-500); }
 .metric-card .mc-value { font-family: var(--font-display); font-size: 40px; font-weight: 800; color: #fff; letter-spacing: -0.03em; margin-top: 8px; line-height: 1.1; }
-.metric-card .mc-value small { font-size: 18px; font-weight: 700; color: var(--gold-300); margin-left: 4px; }
+.metric-card .mc-value small { font-size: 18px; font-weight: 700; color: var(--gold-300); margin-left: 4px; letter-spacing: 0; }
 .metric-card .mc-desc { margin-top: 6px; font-size: 13.5px; color: var(--slate-300); }
 .region-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .region-tags span { font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 6px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); color: #E0E7FF; }
@@ -596,11 +596,12 @@ dl.spec-table dd { color: var(--navy-900); font-weight: 600; text-align: right; 
 .sla-card::after { content: ""; position: absolute; right: -40px; top: -40px; width: 140px; height: 140px; border-radius: 50%; background: radial-gradient(circle, rgba(245,158,11,.35), transparent 70%); }
 .sla-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--navy-950); background: var(--gold-500); padding: 4px 10px; border-radius: 6px; }
 .sla-card .big { font-family: var(--font-display); font-size: 44px; font-weight: 800; color: #fff; letter-spacing: -0.03em; margin-top: 14px; line-height: 1; }
-.sla-card .big small { font-size: 16px; color: var(--gold-300); font-weight: 700; }
+.sla-card .big small { font-size: 17px; color: var(--gold-300); font-weight: 700; letter-spacing: 0; margin-left: 2px; }
 .sla-card p { font-size: 13.5px; margin-top: 10px; }
-.sla-clock { display: flex; align-items: center; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); font-size: 12.5px; }
-.sla-clock .material-symbols-outlined { font-size: 17px; color: var(--gold-500); }
+.sla-clock { display: flex; align-items: flex-start; gap: 8px; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); font-size: 12.5px; line-height: 1.5; }
+.sla-clock .material-symbols-outlined { font-size: 17px; color: var(--gold-500); margin-top: 1px; }
 .sla-clock b { color: #fff; }
+.sla-clock #istClock { white-space: nowrap; color: var(--slate-200); font-weight: 600; }
 
 .stepper { padding: 8px; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--slate-200); }
 .stepper ol { margin: 0; padding: 0; list-style: none; counter-reset: s; }
@@ -790,7 +791,7 @@ dl.spec-table dd { color: var(--navy-900); font-weight: 600; text-align: right; 
 .endorse { background: var(--slate-50); border-top: 1px solid var(--slate-200); }
 .score-badge { display: flex; align-items: center; gap: 16px; padding: 14px 20px; border-radius: var(--radius-lg); background: #fff; border: 1px solid var(--slate-200); box-shadow: var(--shadow-sm); flex-shrink: 0; }
 .score-badge .num { font-family: var(--font-display); font-size: 34px; font-weight: 800; color: var(--navy-900); letter-spacing: -0.03em; line-height: 1; }
-.score-badge .num small { font-size: 15px; color: var(--slate-400); font-weight: 600; }
+.score-badge .num small { font-size: 15px; color: var(--slate-400); font-weight: 600; letter-spacing: 0; }
 .stars { display: flex; color: var(--gold-500); }
 .stars .material-symbols-outlined { font-size: 18px; font-variation-settings: "FILL" 1; }
 .score-badge .lbl { font-size: 12px; color: var(--slate-500); font-weight: 600; margin-top: 2px; }

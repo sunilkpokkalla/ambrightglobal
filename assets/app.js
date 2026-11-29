@@ -431,7 +431,7 @@
       <div class="cr-item"><div class="k">Transit to ${c.pod.name}</div><div class="v">${c.pod.transit} days</div><div class="s">${c.pod.carrier}</div></div>
       <div class="cr-item"><div class="k">Seller Logistics Cost</div><div class="v gold">${fmt(total)}</div><div class="s">≈ ${fmt(total / c.vol.mt, 2)} / MT · ${c.inco}</div></div>
       <a class="btn btn-gold" href="#rfq" id="calcToRfq"><span class="material-symbols-outlined">lock_clock</span>Lock Rate via RFQ</a>
-      <p class="cr-note"><span class="material-symbols-outlined">event_available</span>Next sailing <b>&nbsp;${sail}</b>&nbsp;· doc cut-off ${cutoff.toLocaleDateString("en-GB", { day: "numeric", month: "short" })} · Firm quote SLA ≤ 4 business hours · Spot index as of ${c.pricedAt.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}. Indicative only, excludes destination charges &amp; duties.</p>`;
+      <p class="cr-note"><span class="material-symbols-outlined">event_available</span><span>Next sailing <b>${sail}</b> · doc cut-off ${cutoff.toLocaleDateString("en-GB", { day: "numeric", month: "short" })} · Firm quote SLA ≤ 4 business hours · Spot index as of ${c.pricedAt.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" })}. Indicative only, excludes destination charges &amp; duties.</span></p>`;
     box.hidden = false;
     $("#calcToRfq").addEventListener("click", () => {
       const podInput = $("#f-pod");
