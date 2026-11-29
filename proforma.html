@@ -157,10 +157,10 @@
     <div class="banking-box">
       <div style="font-weight:700;color:#0b192c;margin-bottom:6px">Authorized Foreign Exchange Settlement Bank:</div>
       <strong>Beneficiary:</strong> AmBright Tech India Consulting Private Limited<br>
-      <strong>Bank Name:</strong> State Bank of India (AD Category-I / Overseas Branch)<br>
-      <strong>SWIFT / BIC Code:</strong> SBININBB441<br>
-      <strong>Account / IBAN:</strong> 00000038491829401<br>
-      <strong>Remittance Purpose:</strong> Merchant Export Trade Receipts (FEMA Compliant)
+      <strong>Bank Name:</strong> Axis Bank Ltd (AD Category-I · Trade Finance Branch)<br>
+      <strong>SWIFT / BIC Code:</strong> AXISINBB<br>
+      <strong>Settlement Modes:</strong> Irrevocable LC at Sight (UCP 600) · SWIFT Wire (TT) · CAD<br>
+      <strong>Remittance Purpose:</strong> International Trade Receipts (RBI FEMA Compliant)
     </div>
     <div class="signature-area">
       <div class="sig-seal">
@@ -177,30 +177,137 @@
 </div>
 
 <script>
+const PRODUCT_PRICING = {
+  "Agri-Commodities & Organic Spices": { hs: "0910.30 / 0904.11", rateMT: 1380, unit: "MT", pol: "Chennai / Kochi / Nhava Sheva" },
+  "Agro-Commodities & Organic Spices": { hs: "0910.30 / 0904.11", rateMT: 1380, unit: "MT", pol: "Chennai / Kochi / Nhava Sheva" },
+  "1121 Steam Basmati Rice": { hs: "1006.30.20", rateMT: 1120, unit: "MT", pol: "Mundra / Nhava Sheva" },
+  "Industrial Valves & Precision Castings": { hs: "8481.80 / 7325.99", rateMT: 3400, unit: "MT", pol: "Chennai / Mundra / Nhava Sheva" },
+  "Minerals & Processed Ores": { hs: "2508.10 / 2506.10", rateMT: 145, unit: "MT", pol: "Krishnapatnam / Kandla / Mundra" },
+  "Industrial Minerals & Bentonite": { hs: "2508.10 / 2506.10", rateMT: 145, unit: "MT", pol: "Krishnapatnam / Kandla / Mundra" },
+  "Jute Geotextiles & Organic Cotton Yarn": { hs: "5310.10 / 5205.12", rateMT: 1250, unit: "MT", pol: "Kolkata / Haldia" },
+  "Specialty Polymers & Resins": { hs: "3901.20 / 3902.10", rateMT: 1180, unit: "MT", pol: "Hazira / Nhava Sheva" }
+};
+
+function applyProformaData(data) {
+  if (!data) return;
+  if (data.ref) document.getElementById("piRef").textContent = data.ref;
+  if (data.date) {
+    document.getElementById("piDate").textContent = "Date: " + data.date;
+  } else {
+    document.getElementById("piDate").textContent = "Date: " + new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+  }
+  if (data.company) document.getElementById("buyerName").textContent = data.company;
+  if (data.name) document.getElementById("buyerAttn").textContent = data.designation ? `${data.name} (${data.designation})` : data.name;
+  if (data.email) document.getElementById("buyerEmail").textContent = data.phone ? `${data.email} · ${data.phone}` : data.email;
+  if (data.country) document.getElementById("buyerCountry").textContent = data.country;
+
+  const prodName = data.product || "Agri-Commodities & Organic Spices";
+  const meta = PRODUCT_PRICING[prodName] || { hs: "0910.30.20", rateMT: 1280, pol: "Chennai / Nhava Sheva (INNSA)" };
+
+  document.getElementById("itemProduct").textContent = prodName;
+  if (data.grade || data.notes) {
+    document.getElementById("itemSpecs").textContent = [data.grade, data.notes].filter(Boolean).join(" · ");
+  } else {
+    document.getElementById("itemSpecs").textContent = "Export Standard Grade · SGS / Intertek Pre-Shipment Inspected";
+  }
+  if (data.packaging) {
+    document.getElementById("itemPack").textContent = "Packing: " + data.packaging;
+  }
+
+  const hsCell = document.querySelector("#piItemsBody td.mono");
+  if (hsCell) hsCell.textContent = meta.hs;
+  document.getElementById("piPol").textContent = meta.pol;
+
+  if (data.pod) document.getElementById("piPod").textContent = data.pod;
+  const inco = (data.incoterm || "CIF").toUpperCase();
+  document.getElementById("piInco").textContent = inco + " Destination";
+  if (data.payment) document.getElementById("piPayment").textContent = data.payment;
+
+  const rawQtyStr = String(data.qty || "27 MT");
+  document.getElementById("itemQty").textContent = rawQtyStr;
+
+  const numericQty = parseFloat(rawQtyStr.replace(/[^0-9.]/g, "")) || 27;
+  const isFCL = /fcl|container|40'|20'/i.test(rawQtyStr);
+  const effectiveMT = isFCL ? numericQty * 25 : numericQty;
+  const unitRate = meta.rateMT;
+  const fobTotal = Math.round(effectiveMT * unitRate);
+  const freightTotal = inco === "FOB" ? 0 : Math.max(1180, Math.round((effectiveMT / 25) * 1950));
+  const insTotal = inco === "CIF" ? Math.round((fobTotal + freightTotal) * 0.003) : 0;
+  const grandTotal = fobTotal + freightTotal + insTotal;
+
+  const fmtUSD = (n) => "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  document.getElementById("itemRate").textContent = fmtUSD(unitRate) + " / MT";
+  document.getElementById("itemSubtotal").textContent = fmtUSD(fobTotal);
+  document.getElementById("fobVal").textContent = fmtUSD(fobTotal);
+  document.getElementById("freightVal").textContent = inco === "FOB" ? "$0.00 (FOB Buyer)" : fmtUSD(freightTotal);
+  document.getElementById("insVal").textContent = inco === "CIF" ? fmtUSD(insTotal) : "$0.00";
+  document.getElementById("grandTotal").textContent = fmtUSD(grandTotal);
+}
+
 async function loadProforma() {
   const params = new URLSearchParams(window.location.search);
   const ref = params.get("ref");
+  document.getElementById("piDate").textContent = "Date: " + new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
   if (!ref) return;
 
   document.getElementById("piRef").textContent = ref;
+
+  // 1. Check URL query parameters first (works on live static hosting & shared email links)
+  if (params.get("co") || params.get("prod")) {
+    applyProformaData({
+      ref,
+      company: params.get("co"),
+      name: params.get("attn"),
+      designation: params.get("role"),
+      email: params.get("email"),
+      phone: params.get("phone"),
+      country: params.get("country"),
+      product: params.get("prod"),
+      grade: params.get("grade"),
+      qty: params.get("qty"),
+      packaging: params.get("pack"),
+      pod: params.get("pod"),
+      incoterm: params.get("inco"),
+      payment: params.get("pay"),
+      notes: params.get("notes"),
+      date: params.get("date")
+    });
+    return;
+  }
+
+  // 2. Check browser localStorage cache (if generated in the same browser on static hosting)
+  try {
+    const cached = JSON.parse(localStorage.getItem("ambright_rfq_" + ref) || "null");
+    if (cached) {
+      applyProformaData(cached);
+      return;
+    }
+  } catch (_) {}
+
+  // 3. Check Node backend API (/api/rfq/:ref)
   try {
     const res = await fetch("/api/rfq/" + encodeURIComponent(ref));
     if (!res.ok) return;
     const rfq = await res.json();
     if (!rfq) return;
 
-    document.getElementById("buyerName").textContent = rfq.corporate.companyLegalEntity;
-    document.getElementById("buyerAttn").textContent = `${rfq.corporate.procurementOfficer} (${rfq.corporate.designation || "Procurement"})`;
-    document.getElementById("buyerEmail").textContent = rfq.corporate.corporateEmail;
-    document.getElementById("buyerCountry").textContent = rfq.corporate.countryOfIncorporation || "Overseas";
-
-    document.getElementById("itemProduct").textContent = rfq.orderSpecs.productCategory;
-    document.getElementById("itemSpecs").textContent = rfq.orderSpecs.specificGrade || "Certified Export Grade · Pre-shipment inspected";
-    document.getElementById("itemPack").textContent = "Packing: " + (rfq.orderSpecs.packaging || "Export Standard");
-    document.getElementById("itemQty").textContent = rfq.orderSpecs.quantity;
-    document.getElementById("piPod").textContent = rfq.orderSpecs.portOfDischarge;
-    document.getElementById("piInco").textContent = rfq.tradeFinance.incoterm + " Destination";
-    document.getElementById("piPayment").textContent = rfq.tradeFinance.paymentMethod;
+    applyProformaData({
+      ref: rfq.rfqReference,
+      company: rfq.corporate?.companyLegalEntity,
+      name: rfq.corporate?.procurementOfficer,
+      designation: rfq.corporate?.designation,
+      email: rfq.corporate?.corporateEmail,
+      phone: rfq.corporate?.phone,
+      country: rfq.corporate?.countryOfIncorporation,
+      product: rfq.orderSpecs?.productCategory,
+      grade: rfq.orderSpecs?.specificGrade,
+      qty: rfq.orderSpecs?.quantity,
+      packaging: rfq.orderSpecs?.packaging,
+      pod: rfq.orderSpecs?.portOfDischarge,
+      incoterm: rfq.tradeFinance?.incoterm,
+      payment: rfq.tradeFinance?.paymentMethod,
+      notes: rfq.orderSpecs?.notes
+    });
   } catch (e) {
     // Keep specimen defaults
   }

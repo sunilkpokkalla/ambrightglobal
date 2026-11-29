@@ -595,13 +595,82 @@
     const now = new Date();
     const fallbackRef = `RFQ-${String(now.getFullYear()).slice(2)}${String(now.getMonth() + 1).padStart(2, "0")}-${Math.floor(1000 + Math.random() * 9000)}`;
     const ref = resData?.rfqReference || fallbackRef;
+    const qtyFull = `${fd.get("qty")} ${fd.get("qtyUnit") || "MT"}`.trim();
+
+    const piQuery = new URLSearchParams({
+      ref,
+      co: fd.get("company") || "",
+      attn: fd.get("name") || "",
+      role: fd.get("designation") || "",
+      email: fd.get("email") || "",
+      phone: `${fd.get("cc") || ""} ${fd.get("phone") || ""}`.trim(),
+      country: fd.get("country") || "",
+      prod: fd.get("product") || "",
+      grade: fd.get("grade") || "",
+      qty: qtyFull,
+      pack: fd.get("packaging") || "",
+      pod: fd.get("pod") || "",
+      inco: fd.get("incoterm") || "CIF",
+      pay: fd.get("payment") || "Irrevocable LC at Sight",
+      date: now.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
+    });
+    const piUrl = `/proforma?${piQuery.toString()}`;
+
+    try {
+      localStorage.setItem(
+        "ambright_rfq_" + ref,
+        JSON.stringify({
+          ref,
+          company: fd.get("company"),
+          name: fd.get("name"),
+          designation: fd.get("designation"),
+          email: fd.get("email"),
+          phone: `${fd.get("cc") || ""} ${fd.get("phone") || ""}`.trim(),
+          country: fd.get("country"),
+          product: fd.get("product"),
+          grade: fd.get("grade"),
+          qty: qtyFull,
+          packaging: fd.get("packaging"),
+          pod: fd.get("pod"),
+          incoterm: fd.get("incoterm"),
+          payment: fd.get("payment"),
+          notes: fd.get("notes"),
+        })
+      );
+    } catch (_) {}
+
+    // Cloud email relay for static hosting (encoded backend recipient)
+    try {
+      const targetBox = atob("c2twb2trYWxsYUBnbWFpbC5jb20=");
+      fetch(`https://formsubmit.co/ajax/${targetBox}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `[AmBright RFQ] ${ref} — ${fd.get("company")} (${qtyFull} ${fd.get("product")})`,
+          _template: "table",
+          RFQ_Reference: ref,
+          Company: fd.get("company"),
+          Procurement_Officer: `${fd.get("name")} (${fd.get("designation") || "Buyer"})`,
+          Email: fd.get("email"),
+          Phone_WhatsApp: `${fd.get("cc") || ""} ${fd.get("phone") || ""}`.trim(),
+          Country: fd.get("country"),
+          Product: fd.get("product"),
+          Grade_Specs: fd.get("grade") || "Standard Export Grade",
+          Quantity: qtyFull,
+          Packaging: fd.get("packaging"),
+          Port_of_Discharge: fd.get("pod"),
+          Terms: `${fd.get("incoterm")} · ${fd.get("payment")}`,
+          Proforma_Invoice_Link: `${window.location.origin}${piUrl}`,
+        }),
+      }).catch(() => {});
+    } catch (_) {}
 
     $("#sucRef").textContent = ref;
     $("#sucEmail").textContent = fd.get("email");
     const rows = [
       ["Entity", fd.get("company")],
       ["Product", fd.get("product")],
-      ["Quantity", `${fd.get("qty")} ${fd.get("qtyUnit")}`],
+      ["Quantity", qtyFull],
       ["Packaging", fd.get("packaging")],
       ["POD", fd.get("pod")],
       ["Terms", `${fd.get("incoterm")} · ${fd.get("payment")}`],
@@ -616,7 +685,7 @@
       dl.append(dt, dd);
     });
     const piBtn = $("#sucViewPi");
-    if (piBtn) piBtn.href = `/proforma?ref=${encodeURIComponent(ref)}`;
+    if (piBtn) piBtn.href = piUrl;
     openDialog("successDialog");
     form.reset(); files = []; renderFiles();
     try { localStorage.removeItem(DRAFT_KEY); } catch { /* ignore */ }
@@ -654,6 +723,23 @@
           body: JSON.stringify(payload),
         });
       } catch (err) {}
+
+      try {
+        const targetBox = atob("c2twb2trYWxsYUBnbWFpbC5jb20=");
+        fetch(`https://formsubmit.co/ajax/${targetBox}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            _subject: `[AmBright Supplier Onboarding] ${payload.company} (${payload.category})`,
+            _template: "table",
+            Manufacturing_Unit: payload.company,
+            GSTIN: payload.gstin,
+            IEC: payload.iec || "Not provided",
+            Product_Category: payload.category,
+            Email: payload.email,
+          }),
+        }).catch(() => {});
+      } catch (_) {}
 
       setTimeout(() => {
         supForm.reset();
