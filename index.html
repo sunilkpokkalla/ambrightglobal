@@ -489,17 +489,84 @@
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-bg" aria-hidden="true">
     <svg class="graticule" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice">
-      <g fill="none" stroke="rgba(199,210,254,.08)" stroke-width="1">
-        <ellipse cx="1080" cy="300" rx="420" ry="420"/>
-        <ellipse cx="1080" cy="300" rx="300" ry="420"/>
-        <ellipse cx="1080" cy="300" rx="160" ry="420"/>
-        <line x1="1080" y1="-120" x2="1080" y2="720"/>
-        <path d="M660 300h840M690 160c250 40 530 40 780 0M690 440c250-40 530-40 780 0M760 60c200 30 440 30 640 0M760 540c200-30 440-30 640 0"/>
+      <defs>
+        <radialGradient id="hubGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+          <stop offset="45%" stop-color="#F59E0B" stop-opacity="0.3"/>
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="airArcGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.85"/>
+          <stop offset="60%" stop-color="#FBBF24" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.35"/>
+        </linearGradient>
+        <linearGradient id="seaArcGrad" x1="0%" y1="50%" x2="100%" y2="50%">
+          <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.85"/>
+          <stop offset="55%" stop-color="#60A5FA" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.5"/>
+        </linearGradient>
+      </defs>
+
+      <!-- Subtle globe graticule -->
+      <g fill="none" stroke="rgba(199,210,254,.10)" stroke-width="1">
+        <ellipse cx="1060" cy="320" rx="440" ry="440"/>
+        <ellipse cx="1060" cy="320" rx="310" ry="440"/>
+        <ellipse cx="1060" cy="320" rx="165" ry="440"/>
+        <line x1="1060" y1="-120" x2="1060" y2="760"/>
+        <path d="M620 320h880M660 175c260 42 540 42 800 0M660 465c260-42 540-42 800 0M730 70c210 32 450 32 660 0M730 570c210-32 450-32 660 0"/>
       </g>
-      <path d="M560 520 C 760 380, 900 260, 1180 210" fill="none" stroke="rgba(245,158,11,.35)" stroke-width="1.5" stroke-dasharray="5 7"/>
-      <path d="M560 520 C 800 520, 1040 470, 1320 380" fill="none" stroke="rgba(199,210,254,.25)" stroke-width="1.2" stroke-dasharray="4 7"/>
-      <circle cx="560" cy="520" r="4" fill="#F59E0B"/>
+
+      <!-- AIR CORRIDOR (Upper Dotted Arc: India -> Europe / North America) -->
+      <path d="M 650 410 C 780 220, 960 125, 1340 105" fill="none" stroke="url(#airArcGrad)" stroke-width="2.4" stroke-dasharray="6 8" stroke-linecap="round"/>
+      <!-- Secondary Air Feeder Arc -->
+      <path d="M 650 410 C 790 275, 950 205, 1210 185" fill="none" stroke="rgba(251,191,36,.32)" stroke-width="1.5" stroke-dasharray="3 7"/>
+
+      <!-- OCEAN CORRIDOR (Lower Dotted Maritime Lane: India -> Jebel Ali / Rotterdam / Singapore) -->
+      <path d="M 650 410 C 830 465, 1060 445, 1375 360" fill="none" stroke="url(#seaArcGrad)" stroke-width="2.6" stroke-dasharray="8 8" stroke-linecap="round"/>
+      <!-- Secondary Ocean Feeder Lane -->
+      <path d="M 650 410 C 815 510, 1035 515, 1320 465" fill="none" stroke="rgba(56,189,248,.30)" stroke-width="1.5" stroke-dasharray="4 8"/>
+
+      <!-- Connecting Waypoint Dots along Air & Sea Corridors -->
+      <!-- Origin Hub: INDIA (INNSA / INMAA / BLR) -->
+      <circle cx="650" cy="410" r="22" fill="url(#hubGlow)"/>
+      <circle cx="650" cy="410" r="9" fill="none" stroke="#F59E0B" stroke-width="1.5" opacity="0.7"/>
+      <circle cx="650" cy="410" r="4.5" fill="#FBBF24"/>
+
+      <!-- Air Waypoint Nodes -->
+      <circle cx="805" cy="272" r="3.5" fill="#FBBF24" opacity="0.85"/>
+      <circle cx="965" cy="180" r="4.5" fill="#F59E0B"/>
+      <circle cx="965" cy="180" r="9" fill="none" stroke="#F59E0B" stroke-width="1" opacity="0.45"/>
+      <circle cx="1210" cy="185" r="4" fill="#FBBF24"/>
+      <circle cx="1340" cy="105" r="5" fill="#38BDF8"/>
+      <circle cx="1340" cy="105" r="11" fill="none" stroke="#38BDF8" stroke-width="1.2" opacity="0.45"/>
+
+      <!-- Ocean Waypoint Nodes -->
+      <circle cx="825" cy="442" r="4" fill="#38BDF8"/>
+      <circle cx="1005" cy="442" r="5" fill="#38BDF8"/>
+      <circle cx="1005" cy="442" r="10" fill="none" stroke="#38BDF8" stroke-width="1.2" opacity="0.45"/>
+      <circle cx="1195" cy="412" r="4" fill="#60A5FA"/>
+      <circle cx="1375" cy="360" r="5.5" fill="#F59E0B"/>
+      <circle cx="1375" cy="360" r="12" fill="none" stroke="#F59E0B" stroke-width="1.2" opacity="0.45"/>
+
+      <!-- Subtle Hub Coordinate Labels inside SVG background -->
+      <g font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="rgba(224,231,255,.45)" letter-spacing="1">
+        <text x="615" y="438" fill="rgba(252,211,77,.75)">INDIA HUB</text>
+        <text x="915" y="162">AIR · FRA / JFK</text>
+        <text x="950" y="468" fill="rgba(125,211,252,.65)">OCEAN · AEJEA / NLRTM / SGSIN</text>
+      </g>
     </svg>
+
+    <!-- Background Floating Air Freighter & Container Vessel PNG Visuals -->
+    <div class="hero-corridor-art">
+      <div class="hero-plane-floating">
+        <img src="/assets/hero-plane.png" alt="" width="240" height="100" loading="eager" decoding="async">
+        <span class="corridor-tag air-tag"><i></i>AIR CARGO · EXPRESS &amp; OEM</span>
+      </div>
+      <div class="hero-ship-floating">
+        <img src="/assets/hero-ship.png" alt="" width="270" height="114" loading="eager" decoding="async">
+        <span class="corridor-tag sea-tag"><i></i>OCEAN FCL · 20'/40' &amp; BREAK-BULK</span>
+      </div>
+    </div>
   </div>
 
   <div class="container">
@@ -528,6 +595,47 @@
       </div>
 
       <div class="metric-stack">
+        <!-- Multi-Modal Ocean & Air Logistics Showcase Card (Option 1 + 2 Visual Touch) -->
+        <article class="multimodal-card" aria-label="Ocean and Air Freight Multi-Modal Network">
+          <div class="mm-head">
+            <span class="mm-title"><span class="mm-pulse"></span>MULTI-MODAL GLOBAL DISPATCH</span>
+            <span class="mm-origin">INDIA ──•── 15+ COUNTRIES</span>
+          </div>
+          <div class="mm-modes">
+            <div class="mm-mode sea">
+              <div class="mm-thumb">
+                <img src="/assets/hero-ship.png" alt="Ocean container vessel FCL and break-bulk freight" width="130" height="55" loading="eager">
+              </div>
+              <div class="mm-meta">
+                <div class="mm-badge-row">
+                  <span class="material-symbols-outlined">directions_boat</span>
+                  <strong>Ocean Freight</strong>
+                  <span class="mm-chip">FCL · LCL · Bulk</span>
+                </div>
+                <p>20' / 40' HC &amp; Break-Bulk · Nhava Sheva, Mundra, Chennai &amp; Krishnapatnam</p>
+              </div>
+            </div>
+            <div class="mm-connector" aria-hidden="true">
+              <span class="dot-node"></span>
+              <span class="dot-line"></span>
+              <span class="dot-node gold"></span>
+            </div>
+            <div class="mm-mode air">
+              <div class="mm-thumb">
+                <img src="/assets/hero-plane.png" alt="Air cargo freighter plane express export" width="125" height="52" loading="eager">
+              </div>
+              <div class="mm-meta">
+                <div class="mm-badge-row">
+                  <span class="material-symbols-outlined">flight_takeoff</span>
+                  <strong>Air Cargo Desk</strong>
+                  <span class="mm-chip gold">24–72h Priority</span>
+                </div>
+                <p>High-Value Spices, OEM Valve Lots &amp; Trial Samples · BLR, MAA, BOM &amp; DEL</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <article class="metric-card">
           <div class="mc-top"><span class="mc-label">Active Export Markets</span><span class="mc-icon"><span class="material-symbols-outlined">public</span></span></div>
           <div class="mc-value"><span data-count="15">15</span>+ <small>Countries</small></div>
