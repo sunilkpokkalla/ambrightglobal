@@ -88,8 +88,8 @@ AmBrightGlobal/
 - **Division**: AmBright Global Traders (Merchant Export Division)
 - **Corporate Identity Number (CIN)**: `U62020AP2025PTC121505` (Ministry of Corporate Affairs, RoC Andhra Pradesh)
 - **DGFT IEC**: `ABDCA8807A`
-- **FIEO Premier Member**: `FIEO/RCMC/2024/7731`
+- **FIEO Premier Member**: `GSTIN/TRN: 372600120491TRN`
 - **Quality Standard**: ISO 9001:2015 QMS
-- **Registered Office**: Tirupati, Andhra Pradesh 517501, India
+- **Registered Office**: Garuda Enclave Towers, Sai Baba Temple, Thatithopu, Tirupati, Andhra Pradesh 517501, Republic of India
 - **Direct Phone / WhatsApp Hotline**: `+91-9966478845`
 - **Email**: `trade@ambrightglobal.com`

@@ -379,7 +379,7 @@ function generateBuyerEmailHtml(rfq) {
 
       <div style="border-top:1px solid #e2e8f0;padding-top:18px;font-size:12px;color:#64748b;line-height:1.5">
         <strong>Direct Trade Desk Hotline:</strong> +91 99664 78845 &nbsp;|&nbsp; <strong>WhatsApp:</strong> +91 99664 78845<br>
-        <strong>Email:</strong> trade@ambrightglobal.com &nbsp;|&nbsp; <strong>Regd. Office:</strong> Tirupati, Andhra Pradesh 517501, India
+        <strong>Email:</strong> trade@ambrightglobal.com &nbsp;|&nbsp; <strong>Regd. Office:</strong> Garuda Enclave Towers, Sai Baba Temple, Thatithopu, Tirupati, Andhra Pradesh 517501, India
       </div>
     </div>
   </div>
@@ -478,9 +478,9 @@ const server = http.createServer(async (req, res) => {
       brand: "AmBright Global Traders",
       cin: "U62020AP2025PTC121505",
       dgftIEC: "ABDCA8807A",
-      fieoRCMC: "FIEO/RCMC/2024/7731",
+      gstinTRN: "372600120491TRN",
       iso: "ISO 9001:2015",
-      registeredOffice: "Tirupati, Andhra Pradesh 517501, India",
+      registeredOffice: "Garuda Enclave Towers, Sai Baba Temple, Thatithopu, Tirupati, Andhra Pradesh 517501, Republic of India",
       nodeVersion: process.version,
       uptimeSeconds: Math.floor(process.uptime()),
     });
