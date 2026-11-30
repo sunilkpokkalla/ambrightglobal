@@ -121,7 +121,7 @@
       util_tracker: "Consignment / BL Tracking",
       hero_badge: '<span class="pill"><span class="material-symbols-outlined" style="font-size:15px">verified</span>Institutional Global Merchant Exporter</span><span>Incoterms® 2020 Standard Compliant</span><span class="dot"></span><span>Verified Origin: <strong>Republic of India</strong></span>',
       hero_title: 'Bridging Continents with <span class="accent">Uncompromising Integrity</span> &amp; Precision Supply Chains.',
-      hero_sub: 'AmBright Global Traders sources <strong>directly from audited mills, foundries and farm collectives</strong> across India — eliminating intermediary markups — and enforces <strong>independent pre-shipment inspection on every consignment</strong> before delivering on-spec cargo, on schedule, to institutional buyers in <strong>45+ countries</strong>.',
+      hero_sub: 'AmBright Global Traders sources <strong>directly from audited mills, foundries and farm collectives</strong> across India — eliminating intermediary markups — and enforces <strong>independent pre-shipment inspection on every consignment</strong> before delivering on-spec cargo, on schedule, to institutional buyers in <strong>15+ countries</strong>.',
       hero_cta_rfq: "Submit Trade RFQ (Instant SLA)",
       hero_cta_inventory: "Catalogue 2025 & Live Inventory",
       calc_head: '<span class="material-symbols-outlined">calculate</span>Quick Spot Container &amp; Vessel Calculator',
@@ -151,7 +151,7 @@
       util_tracker: "Sendungs- / BL-Verfolgung",
       hero_badge: '<span class="pill"><span class="material-symbols-outlined" style="font-size:15px">verified</span>Institutioneller globaler Exporteur</span><span>Incoterms® 2020 Standardkonform</span><span class="dot"></span><span>Geprüfter Ursprung: <strong>Republik Indien</strong></span>',
       hero_title: 'Kontinente verbinden mit <span class="accent">Kompromissloser Integrität</span> &amp; Präziser Lieferkette.',
-      hero_sub: 'AmBright Global Traders bezieht <strong>direkt aus geprüften Produktionswerken, Gießereien und Agrarkollektiven</strong> in ganz Indien — ohne Zwischenhändleraufschläge — und garantiert <strong>unabhängige Vorversandkontrollen für jede Sendung</strong> vor Auslieferung an institutionelle Abnehmer in <strong>45+ Ländern</strong>.',
+      hero_sub: 'AmBright Global Traders bezieht <strong>direkt aus geprüften Produktionswerken, Gießereien und Agrarkollektiven</strong> in ganz Indien — ohne Zwischenhändleraufschläge — und garantiert <strong>unabhängige Vorversandkontrollen für jede Sendung</strong> vor Auslieferung an institutionelle Abnehmer in <strong>15+ Ländern</strong>.',
       hero_cta_rfq: "Handels-RFQ einreichen (4-Std SLA)",
       hero_cta_inventory: "Katalog 2025 & Live-Bestand",
       calc_head: '<span class="material-symbols-outlined">calculate</span>Schneller Frachtcontainer- &amp; Schiffsrechner',
@@ -181,7 +181,7 @@
       util_tracker: "تتبع بوليصة الشحن والحاويات",
       hero_badge: '<span class="pill"><span class="material-symbols-outlined" style="font-size:15px">verified</span>مصدر تجاري دولي معتمد</span><span>متوافق مع Incoterms® 2020</span><span class="dot"></span><span>بلد المنشأ المعتمد: <strong>جمهورية الهند</strong></span>',
       hero_title: 'ربط القارات بـ <span class="accent">نزاهة لا مساومة فيها</span> وسلاسل إمداد فائقة الدقة.',
-      hero_sub: 'تقوم AmBright Global Traders بالتوريد <strong>مباشرة من المصانع والمصاهر والمزارع الهندية المعتمدة</strong> — لإلغاء هوامش الوسطاء — مع فرض <strong>فحص مستقل قبل الشحن بنسبة 100%</strong> للمشترين في أكثر من <strong>45 دولة</strong>.',
+      hero_sub: 'تقوم AmBright Global Traders بالتوريد <strong>مباشرة من المصانع والمصاهر والمزارع الهندية المعتمدة</strong> — لإلغاء هوامش الوسطاء — مع فرض <strong>فحص مستقل قبل الشحن بنسبة 100%</strong> للمشترين في أكثر من <strong>15 دولة</strong>.',
       hero_cta_rfq: "تقديم طلب عرض أسعار تجاري",
       hero_cta_inventory: "كتالوج 2025 والمخزون المتاح",
       calc_head: '<span class="material-symbols-outlined">calculate</span>حاسبة الحاويات والشحن البحري الفوري',
@@ -1015,6 +1015,19 @@
 
   const invTime = $("#invTime");
   if (invTime) invTime.textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + " IST";
+  const invRows = $$("#inventoryDialog .inv-table tbody tr");
+  if (invRows.length) {
+    const offsets = [4, 3, 7, 2, 5, 6, 3, 10];
+    const vessels = ["MSC Aurora", "Maersk Kolkata", "CMA CGM Tage", "Hapag Bremen", "ONE Harmony", "Bulk vessel", "MSC Aurora", ""];
+    invRows.forEach((tr, idx) => {
+      const cell = tr.children[4];
+      if (!cell) return;
+      const d = new Date();
+      d.setDate(d.getDate() + (offsets[idx] || 4));
+      const dStr = d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      cell.textContent = vessels[idx] ? `${dStr} · ${vessels[idx]}` : `Production ${dStr}`;
+    });
+  }
   const yearEl = $("#year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
