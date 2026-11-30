@@ -55,7 +55,10 @@
   const nav = $("#primaryNav");
   const navToggle = $("#navToggle");
   function closeNav() {
-    if (nav) nav.classList.remove("open");
+    if (nav) {
+      nav.classList.remove("open");
+      $$(".nav-item-dropdown.mobile-open", nav).forEach((li) => li.classList.remove("mobile-open"));
+    }
     if (navToggle) {
       navToggle.setAttribute("aria-expanded", "false");
       const icon = navToggle.querySelector(".material-symbols-outlined");
@@ -63,13 +66,32 @@
     }
   }
   if (nav && navToggle) {
-    navToggle.addEventListener("click", () => {
+    navToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
       const open = nav.classList.toggle("open");
       navToggle.setAttribute("aria-expanded", String(open));
       const icon = navToggle.querySelector(".material-symbols-outlined");
       if (icon) icon.textContent = open ? "close" : "menu";
     });
-    $$("a", nav).forEach((a) => a.addEventListener("click", closeNav));
+    $$(".nav-dropdown-trigger", nav).forEach((trig) => {
+      trig.addEventListener("click", (e) => {
+        if (window.innerWidth <= 1200) {
+          e.preventDefault();
+          e.stopPropagation();
+          const parent = trig.closest(".nav-item-dropdown");
+          if (!parent) return;
+          const willOpen = !parent.classList.contains("mobile-open");
+          $$(".nav-item-dropdown.mobile-open", nav).forEach((li) => li.classList.remove("mobile-open"));
+          if (willOpen) parent.classList.add("mobile-open");
+        }
+      });
+    });
+    $$("a:not(.nav-dropdown-trigger)", nav).forEach((a) => a.addEventListener("click", closeNav));
+    document.addEventListener("click", (e) => {
+      if (nav.classList.contains("open") && !nav.contains(e.target) && !navToggle.contains(e.target)) {
+        closeNav();
+      }
+    });
   }
 
   // Active section highlight
