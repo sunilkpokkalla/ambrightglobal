@@ -30,6 +30,8 @@
   <!-- Favicon & Stylesheets -->
   <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
   <link rel="alternate icon" type="image/png" href="/assets/logo.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="AmBright Global Traders LLM Context">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -100,7 +102,7 @@
           "name": "What is the minimum order quantity (MOQ) for spices and Basmati rice?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "For black pepper, cardamom, and turmeric, our standard export MOQ is 1 \u00d7 20' Full Container Load (approx. 14 to 18 MT depending on packaging). For Basmati and non-basmati rice, MOQ is 1 \u00d7 20' FCL (approx. 25 MT). Mixed commodity container stuffing is available for approved distributors."
+            "text": "For black pepper, cardamom, and turmeric, our standard export MOQ is 1 × 20' Full Container Load (approx. 14 to 18 MT depending on packaging). For Basmati and non-basmati rice, MOQ is 1 × 20' FCL (approx. 25 MT). Mixed commodity container stuffing is available for approved distributors."
           }
         },
         {
@@ -132,10 +134,36 @@
           "name": "What are typical ocean shipping transit times from Indian ports?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Transit times depend on destination: Middle East (Jebel Ali / Dammam) takes 3\u20135 days; Southeast Asia (Singapore / Port Klang) takes 6\u20139 days; Europe (Rotterdam / Hamburg) takes 18\u201324 days; US East Coast takes 24\u201328 days."
+            "text": "Transit times depend on destination: Middle East (Jebel Ali / Dammam) takes 3–5 days; Southeast Asia (Singapore / Port Klang) takes 6–9 days; Europe (Rotterdam / Hamburg) takes 18–24 days; US East Coast takes 24–28 days."
           }
         }
       ]
+    },
+    {
+      "@type": "Product",
+      "name": "Indian Agro-Commodities, Spices & 1121 Basmati Rice (Bulk Export)",
+      "description": "Sortex-cleaned Malabar black pepper MG-1, Salem curcumin turmeric fingers (3.5%+), Guntur dry red chilli, green cardamom 8mm, and 1121 Steam Basmati rice exported directly from India.",
+      "sku": "AG-PEP-MG1",
+      "mpn": "HS-0904-0910-1006",
+      "category": "Agricultural Commodities & Spices",
+      "brand": {
+        "@type": "Brand",
+        "name": "AmBright Global Traders"
+      },
+      "countryOfOrigin": "IN",
+      "offers": {
+        "@type": "AggregateOffer",
+        "url": "https://ambrightglobal.com/products/agro-commodities.html",
+        "priceCurrency": "USD",
+        "lowPrice": "850",
+        "highPrice": "6420",
+        "offerCount": "12",
+        "availability": "https://schema.org/InStock",
+        "seller": {
+          "@type": "Organization",
+          "name": "AmBright Tech India Consulting Private Limited"
+        }
+      }
     }
   ]
 }

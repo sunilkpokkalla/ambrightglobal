@@ -1,7 +1,7 @@
 # ==============================================================================
-# AmBright Global — Robots Exclusion Standard (RFC 9309)
+# AmBright Global Traders — Robots Exclusion Standard (RFC 9309) & AI Search Index
 # Legal Entity: AmBright Tech India Consulting Private Limited
-# Division: AmBright Global (DGFT IEC: ABDCA8807A | FIEO Premier Member)
+# CIN: U62020AP2025PTC121505 | DGFT IEC: ABDCA8807A | GSTIN/TRN: 372600120491TRN
 # ==============================================================================
 
 User-agent: *
@@ -13,22 +13,39 @@ Allow: /about.html
 Allow: /contact.html
 Allow: /proforma.html
 Allow: /assets/
+Allow: /llms.txt
+Allow: /manifest.json
 Disallow: /admin
 Disallow: /admin.html
 Disallow: /api/
 Disallow: /data/
 
-# Targeted Search Engine Crawlers
+# Search Engine & AI Answer Engine Crawlers (Google, Bing, ChatGPT, Perplexity, Claude)
 User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
 Allow: /
 
 User-agent: Bingbot
 Allow: /
 
-User-agent: YandexBot
+User-agent: GPTBot
 Allow: /
 
-User-agent: Baiduspider
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
 Allow: /
 
 # Host & Sitemap Directives

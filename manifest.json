@@ -1,0 +1,21 @@
+{
+  "name": "AmBright Global Traders — India's Direct Export & Import Desk",
+  "short_name": "AmBright Global",
+  "description": "AmBright Tech India Consulting Private Limited (CIN: U62020AP2025PTC121505 · DGFT IEC: ABDCA8807A · GSTIN/TRN: 372600120491TRN). Direct exporter & importer of certified bulk spices, rice, valves, minerals & polymers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B192C",
+  "theme_color": "#0B192C",
+  "icons": [
+    {
+      "src": "/assets/logo-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

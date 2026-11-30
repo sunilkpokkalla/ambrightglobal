@@ -48,6 +48,8 @@
   <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
   <link rel="alternate icon" type="image/png" href="assets/logo.png">
   <link rel="apple-touch-icon" href="assets/logo.png">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="AmBright Global Traders LLM Context">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://lh3.googleusercontent.com">
@@ -105,58 +107,105 @@
             "availableLanguage": ["English", "German", "Arabic", "Hindi"]
           }
         ],
+        "member": [
+          {
+            "@type": "Person",
+            "name": "Sunil Pokkalla",
+            "jobTitle": "Chief Executive Officer",
+            "image": "https://ambrightglobal.com/assets/ceo-sunil-pokkalla.jpg"
+          },
+          {
+            "@type": "Person",
+            "name": "Girija Bhagavantha",
+            "jobTitle": "Chief Finance Engineer"
+          },
+          {
+            "@type": "Person",
+            "name": "Venkatramana Pokkalla",
+            "jobTitle": "Director"
+          },
+          {
+            "@type": "Person",
+            "name": "Sudarshan Pokkalla",
+            "jobTitle": "Director"
+          }
+        ],
+        "knowsAbout": [
+          "Indian Spices Export (HS 0904, HS 0910, HS 0908)",
+          "1121 Basmati & Sona Masoori Non-Basmati Rice Export (HS 1006)",
+          "Ductile Iron Valves & Precision Castings Export (HS 8481, HS 7325)",
+          "API 13A Sodium Bentonite & High-Purity Silica Quartz Export (HS 2508, HS 2506)",
+          "Virgin HDPE, LLDPE & PP Polymers Export & Import (HS 3901, HS 3902)",
+          "Jute Geotextiles & Organic Cotton Yarn Export (HS 5310, HS 5205)",
+          "ICC Incoterms 2020 (FOB, CFR, CIF, DAP)",
+          "UCP 600 Documentary Letter of Credit (SWIFT MT700)"
+        ],
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
-          "name": "Export Commodity Verticals",
+          "name": "Export & Import Commodity Verticals",
           "itemListElement": [
             {
               "@type": "Offer",
+              "url": "https://ambrightglobal.com/products/agro-commodities.html",
+              "priceCurrency": "USD",
+              "price": "1120",
+              "availability": "https://schema.org/InStock",
               "itemOffered": {
                 "@type": "Product",
                 "name": "Agri-Commodities & Organic Spices",
-                "description": "Malabar Black Pepper MG-1, Salem Turmeric fingers (curcumin ≥ 3.5%), bold green cardamom and cumin seeds.",
+                "url": "https://ambrightglobal.com/products/agro-commodities.html",
+                "description": "Malabar Black Pepper MG-1, Salem Turmeric fingers (curcumin ≥ 3.5%), Guntur red chilli, bold green cardamom and 1121 Basmati rice.",
                 "category": "Agricultural Goods / Spices",
-                "identifier": "HS 0904, HS 0910, HS 0908"
+                "sku": "AG-PEP-MG1",
+                "identifier": "HS 0904, HS 0910, HS 1006"
               }
             },
             {
               "@type": "Offer",
+              "url": "https://ambrightglobal.com/products/engineering-hardware.html",
+              "priceCurrency": "USD",
+              "price": "3400",
+              "availability": "https://schema.org/InStock",
               "itemOffered": {
                 "@type": "Product",
                 "name": "Industrial Valves & Precision Castings",
-                "description": "Ductile and grey cast iron gate, check and butterfly valves (DN50-DN600, PN10/16) and CNC machined parts.",
+                "url": "https://ambrightglobal.com/products/engineering-hardware.html",
+                "description": "Ductile and grey cast iron gate, check and butterfly valves (DN50-DN600, PN10/16) and CNC machined parts with EN 10204 3.1 mill certificates.",
                 "category": "Industrial Valves & Castings",
+                "sku": "EN-DIV-GV150",
                 "identifier": "HS 8481, HS 7325"
               }
             },
             {
               "@type": "Offer",
+              "url": "https://ambrightglobal.com/products/minerals-industrial.html",
+              "priceCurrency": "USD",
+              "price": "92",
+              "availability": "https://schema.org/InStock",
               "itemOffered": {
                 "@type": "Product",
                 "name": "Minerals & Processed Ores",
-                "description": "API-grade sodium bentonite for drilling mud & foundry, 99.5% silica quartz powder and calcined kaolin clay.",
+                "url": "https://ambrightglobal.com/products/minerals-industrial.html",
+                "description": "API-13A sodium bentonite for drilling mud & foundry, 99.5% silica quartz powder and calcined kaolin clay.",
                 "category": "Minerals",
+                "sku": "MN-BEN-API",
                 "identifier": "HS 2508, HS 2506, HS 2507"
               }
             },
             {
               "@type": "Offer",
-              "itemOffered": {
-                "@type": "Product",
-                "name": "Jute Geotextiles & Organic Cotton Yarn",
-                "description": "Woven & non-woven jute geotextiles for soil stabilisation, erosion control, and GOTS-certified organic cotton yarn.",
-                "category": "Natural Fibres",
-                "identifier": "HS 5310, HS 5205"
-              }
-            },
-            {
-              "@type": "Offer",
+              "url": "https://ambrightglobal.com/products/specialty-polymers.html",
+              "priceCurrency": "USD",
+              "price": "1180",
+              "availability": "https://schema.org/InStock",
               "itemOffered": {
                 "@type": "Product",
                 "name": "Specialty Polymers & Resins",
-                "description": "Virgin HDPE and LLDPE injection/blow moulding granules, bio-succinic acid and agricultural emulsifiers.",
+                "url": "https://ambrightglobal.com/products/specialty-polymers.html",
+                "description": "Virgin HDPE and LLDPE injection/blow moulding granules, PP copolymers, bio-succinic acid and agricultural emulsifiers.",
                 "category": "Polymers & Chemicals",
-                "identifier": "HS 3901, HS 2917"
+                "sku": "PL-HDP-B6003",
+                "identifier": "HS 3901, HS 3902, HS 2917"
               }
             }
           ]
@@ -167,10 +216,56 @@
         "@id": "https://ambrightglobal.com/#website",
         "url": "https://ambrightglobal.com/",
         "name": "AmBright Global Traders",
-        "description": "Institutional Merchant Exporter & B2B International Trade Portal",
+        "description": "India’s Direct Export & Import Desk for Certified Bulk Commodities",
         "publisher": {
           "@id": "https://ambrightglobal.com/#corporation"
         }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://ambrightglobal.com/#faqpage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How can international buyers verify AmBright Global Traders' statutory Indian export-import credentials?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "AmBright Global Traders operates as the international trade division of AmBright Tech India Consulting Private Limited, incorporated under the Ministry of Corporate Affairs (CIN: U62020AP2025PTC121505), licensed by the Directorate General of Foreign Trade with Importer-Exporter Code (DGFT IEC: ABDCA8807A), and registered under Andhra Pradesh GST (GSTIN/TRN: 372600120491TRN) with Axis Bank Ltd (SWIFT: AXISINBB) as our Authorized Dealer Category-I settlement bank."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What commodities does AmBright Global Traders export and import?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "We export and import five core bulk verticals: (1) Agri-Commodities & Spices (Malabar black pepper MG-1, Salem turmeric fingers, Guntur red chilli, green cardamom, 1121 Basmati & Sona Masoori rice, Chittoor mango pulp — HS 0904/0910/1006); (2) Industrial Valves & Precision Castings (EN 1171 ductile iron valves, CNC flanges, fasteners — HS 8481/7325); (3) Industrial Minerals (API 13A sodium bentonite, 99.5% silica quartz, kaolin — HS 2508/2506); (4) Specialty Polymers & Resins (Virgin HDPE, LLDPE, PP granules — HS 3901/3902); and (5) Jute Geotextiles & GOTS Organic Cotton Yarn (HS 5310/5205)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are your standard Minimum Order Quantities (MOQ), Incoterms, and payment terms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Our standard export MOQ is 1 × 20' FCL (14 to 26 MT depending on commodity bulk density) or 1 × 40' HC container, with air/LCL trial lots available for OEM engineering evaluation. We quote under ICC Incoterms® 2020 (FOB Indian Ports, CFR, CIF, and DAP) and settle trades via Irrevocable Letter of Credit at Sight (UCP 600 / SWIFT MT700 at Axis Bank), SWIFT Wire Transfer (TT Advance + Balance against BL copy), Cash Against Documents (CAD), or regulated Trade Escrow."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is every export shipment inspected by an independent third-party laboratory before loading?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. 100% of consignments undergo mandatory Pre-Shipment Inspection (PSI) and container stuffing supervision by SGS, Intertek, or TÜV Rheinland. Every Bill of Lading package includes lot-specific Certificates of Analysis (COA), EU/US pesticide & aflatoxin clearance or EN 10204 3.1 Mill Test Certificates, Certificate of Origin, and Phytosanitary/Fumigation certificates."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can overseas manufacturers appoint AmBright Global Traders as their Indian Import & Distribution Partner?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Holding an active DGFT Importer-Exporter Code (IEC: ABDCA8807A) and in-house customs clearance access across Chennai, Krishnapatnam, Nhava Sheva, and Mundra ports, we act as an authorized Indian import and distribution partner for global manufacturers of polymers, specialty chemicals, raw materials, and industrial equipment entering the Indian market."
+            }
+          }
+        ]
       }
     ]
   }
@@ -1089,6 +1184,39 @@
       <span><span class="material-symbols-outlined">fact_check</span>Intertek</span>
       <span><span class="material-symbols-outlined">verified</span>TÜV Rheinland</span>
       <span><span class="material-symbols-outlined">account_balance</span>ECGC</span>
+    </div>
+
+    <!-- High-Intent SEO FAQ Accordion -->
+    <div style="margin-top:64px;padding-top:48px;border-top:1px solid var(--slate-200)" id="faq">
+      <div class="section-head" style="margin-bottom:24px">
+        <div>
+          <span class="eyebrow">Export &amp; Import Knowledge Base · Statutory FAQ</span>
+          <h2 style="font-size:clamp(24px,2.3vw,32px);margin-top:10px;font-weight:800">Frequently Asked Questions by Global Buyers &amp; Importers</h2>
+          <p style="color:var(--slate-500);margin-top:8px;max-width:740px;font-size:15px">Direct answers on our Indian government registrations, container MOQs, SGS/Intertek inspection protocols, Axis Bank LC settlement, and two-way export-import capabilities.</p>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-card" open>
+          <summary>How can international buyers verify AmBright Global Traders' statutory Indian export-import credentials?</summary>
+          <div class="faq-body"><strong>AmBright Global Traders</strong> operates as the international trade division of <strong>AmBright Tech India Consulting Private Limited</strong>, incorporated under the Ministry of Corporate Affairs (<strong>CIN: U62020AP2025PTC121505</strong>), licensed by the Directorate General of Foreign Trade with Importer-Exporter Code (<strong>DGFT IEC: ABDCA8807A</strong>), and registered under Andhra Pradesh GST (<strong>GSTIN/TRN: 372600120491TRN</strong>) at Garuda Enclave Towers, Thatithopu, Tirupati 517501, with <strong>Axis Bank Ltd (SWIFT: AXISINBB)</strong> as our Authorized Dealer Category-I settlement bank.</div>
+        </details>
+        <details class="faq-card">
+          <summary>What commodities and HS codes does AmBright Global Traders export and import?</summary>
+          <div class="faq-body">We execute bulk export and import contracts across five core verticals: <strong>(1) <a href="/products/agro-commodities.html" style="color:var(--indigo-700);text-decoration:underline">Agri-Commodities &amp; Spices</a></strong> (Malabar black pepper MG-1, Salem turmeric fingers, Guntur red chilli, green cardamom, 1121 Basmati &amp; Sona Masoori rice, Chittoor mango pulp — HS 0904 / 0910 / 1006); <strong>(2) <a href="/products/engineering-hardware.html" style="color:var(--indigo-700);text-decoration:underline">Industrial Valves &amp; Castings</a></strong> (EN 1171 ductile iron valves, CNC flanges, fasteners — HS 8481 / 7325); <strong>(3) <a href="/products/minerals-industrial.html" style="color:var(--indigo-700);text-decoration:underline">Industrial Minerals</a></strong> (API 13A sodium bentonite, 99.5% silica quartz, kaolin — HS 2508 / 2506); <strong>(4) <a href="/products/specialty-polymers.html" style="color:var(--indigo-700);text-decoration:underline">Specialty Polymers &amp; Resins</a></strong> (Virgin HDPE, LLDPE, PP granules — HS 3901 / 3902); and <strong>(5) Jute Geotextiles &amp; GOTS Organic Cotton Yarn</strong> (HS 5310 / 5205).</div>
+        </details>
+        <details class="faq-card">
+          <summary>What are your standard Minimum Order Quantities (MOQ), Incoterms® 2020, and payment settlement terms?</summary>
+          <div class="faq-body">Our standard export MOQ is <strong>1 × 20' FCL</strong> (14 to 26 MT depending on commodity density) or <strong>1 × 40' HC</strong> container, with LCL/air trial lots available for OEM engineering evaluation. We quote under <strong><a href="/trade-guides/incoterms-2020.html" style="color:var(--indigo-700);text-decoration:underline">ICC Incoterms® 2020</a></strong> (<strong>FOB</strong> Chennai / Krishnapatnam / Nhava Sheva / Mundra, <strong>CFR</strong>, <strong>CIF</strong>, and <strong>DAP</strong>) and settle via <strong><a href="/trade-guides/letter-of-credit-trade-finance.html" style="color:var(--indigo-700);text-decoration:underline">Irrevocable LC at Sight (UCP 600 / SWIFT MT700)</a></strong> through Axis Bank, SWIFT TT Wire Transfer, Cash Against Documents (CAD), or regulated Trade Escrow.</div>
+        </details>
+        <details class="faq-card">
+          <summary>Is every export consignment inspected by an independent third-party agency before vessel loading?</summary>
+          <div class="faq-body">Yes. <strong>100% of export lots</strong> undergo mandatory Pre-Shipment Inspection (PSI) and container stuffing supervision by <strong>SGS, Intertek, or TÜV Rheinland</strong>. Every shipping dossier includes lot-specific Certificates of Analysis (COA), EU/US MRL &amp; aflatoxin clearance or EN 10204 3.1 Mill Test Certificates, Certificate of Origin, and Phytosanitary/Fumigation certificates.</div>
+        </details>
+        <details class="faq-card">
+          <summary>Can overseas manufacturers appoint AmBright Global Traders as their Indian Import &amp; Distribution Partner?</summary>
+          <div class="faq-body">Yes. With our active <strong>DGFT Importer-Exporter Code (IEC: ABDCA8807A)</strong> and port liaison coverage across <strong>Chennai, Krishnapatnam, Nhava Sheva, and Mundra</strong>, we act as an authorized Indian import and distribution partner for overseas manufacturers of polymers, specialty chemicals, industrial machinery, and raw materials entering the Indian market.</div>
+        </details>
+      </div>
     </div>
   </div>
 </section>
